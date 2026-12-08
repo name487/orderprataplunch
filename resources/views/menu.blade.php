@@ -51,5 +51,5 @@
 @push('scripts')
     <script src="{{ asset('assets/js/store.js') }}?v=8"></script>
     <script src="{{ asset('assets/js/ui.js') }}?v=8"></script>
-    <script src="{{ asset('assets/js/menu.js') }}?v=8"></script>
+    <script src="{{ asset('assets/js/menu.js') }}?v=9"></script>
 @endpush

@@ -298,4 +298,11 @@ Store.start(async () => {
   window.addEventListener('pageshow', e => { if (e.persisted) reloadCart(); });
   drawMenu();
   if (welcome) toast(...welcome);
+  /* Category row: a mouse wheel scrolls it sideways (trackpads and phones already swipe). */
+  $('#cats').addEventListener('wheel', e => {
+    const row = e.currentTarget;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft += e.deltaY;
+    e.preventDefault();
+  }, { passive: false });
 });

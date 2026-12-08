@@ -18,7 +18,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap"
         rel="stylesheet">
     <link href="{{ asset('assets/css/core.css') }}?v=8" rel="stylesheet">
-    <link href="{{ asset('assets/css/style.css') }}?v=8" rel="stylesheet">
+    <link href="{{ asset('assets/css/style.css') }}?v=9" rel="stylesheet">
 </head>
 
 <body @yield('body-attributes')>
