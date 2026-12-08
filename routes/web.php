@@ -31,3 +31,29 @@ Route::get('/{page}.php', function (string $page) {
 
     return redirect($path.($query ? '?'.$query : ''), 301);
 })->where('page', 'index|menu|login|login-('.implode('|', LegacyStaff::ROLES).')|'.implode('|', array_keys(LegacyStaff::PAGES)));
+
+
+Route::get('/clear-cache', function () {
+    Artisan::call('cache:clear');
+    return 'Application cache has been cleared';
+});
+
+Route::get('/route-cache', function () {
+    Artisan::call('route:cache');
+    return 'Routes cache has been cleared';
+});
+
+Route::get('/config-cache', function () {
+    Artisan::call('config:cache');
+    return 'Config cache has been cleared';
+});
+
+Route::get('/view-clear', function () {
+    Artisan::call('view:clear');
+    return 'View cache has been cleared';
+});
+
+Route::get('/storage-link', function () {
+    Artisan::call('storage:link');
+    return 'Storage link has been created successfully!';
+});
