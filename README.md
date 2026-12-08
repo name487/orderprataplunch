@@ -42,7 +42,7 @@ Guest scans table QR  ─▶  Menu  ─▶  Cart  ─▶  Place order
        Guest: Request Bill  ─▶  Waiter: take payment  ─▶  Waiter: close the table
 ```
 
-1. **Scan.** Each table has a QR code (Admin → Tables & QR) that opens `/menu?t=<table token>`. The scan opens a *table session*, the table's running bill. Several phones can join the same table. If **Settings → let guests choose a table** is on, guests can also pick their table on the menu page.
+1. **Scan.** Each table has a QR code (Admin → Tables & QR) that opens `/menu?t=<table token>`. The scan opens a *table session*, the table's running bill. Several phones can join the same table. If **Admin → Settings → Table selection** is on, guests can also pick their table by hand on the menu page. This is meant for testing only; turn it off for real use, so only the QR code opens a table.
 2. **Browse and order.** Guests filter by Food / Bar, category, search and "Veg only", choose size, spice level and customisations, then place the order. Prices always come from the server, never from the phone. Items switched off in Admin → Menu are not shown to guests.
 3. **Waiter approval.** New orders arrive as *Pending* on the waiter dashboard. The waiter accepts or rejects them, and can change quantities, add items or notes before sending them to the kitchen and bar (a *KOT*, kitchen order ticket). Reducing a sent item, removing an item or giving a refund needs the **manager PIN** when done by a waiter.
 4. **Kitchen and bar.** Each station sees only its own items and moves them through its steps. The waiter marks ready food as served.
@@ -292,6 +292,7 @@ vendor/bin/pint --dirty
 ## Going live
 
 - [ ] Change every default staff password and the manager PIN.
+- [ ] In Admin → Settings, turn off **Table selection**, so guests can only order by scanning their table's QR code.
 - [ ] In `.env` set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://your-domain` and the live database settings.
 - [ ] Point the web server's document root at the **`public/`** folder. The site must run at the root of its domain, not in a sub-folder.
 - [ ] Make `storage/`, `bootstrap/cache/` and `public/assets/img/uploads/` writable by the web server.
