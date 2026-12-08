@@ -79,12 +79,16 @@ function item_row(array $r): array
 {
     return array_merge(json_decode($r['data'], true), ['available' => (bool) $r['available']]);
 }
-function menu(): array
+/**
+ * The menu as the browser gets it. Guests only get items that are available,
+ * so a sold-out dish disappears from the customer menu; staff screens get everything.
+ */
+function menu(bool $withUnavailable = true): array
 {
     return [
         'categories' => array_map(fn ($c) => ['id' => $c['id'], 'name' => $c['name'], 'section' => $c['section'], 'order' => (int) $c['sort_order']],
             all('SELECT * FROM categories ORDER BY section, sort_order')),
-        'items' => array_map(item_row(...), all('SELECT * FROM items ORDER BY pos')),
+        'items' => array_map(item_row(...), all('SELECT * FROM items'.($withUnavailable ? '' : ' WHERE available = 1').' ORDER BY pos')),
     ];
 }
 

@@ -1,12 +1,14 @@
 <?php
+
 // API endpoint: POST /api?a=<action> (routed by Laravel, see routes/web.php). Every action is a POST with a JSON body.
 // All rules are checked here; the browser is never trusted.
+
 namespace Legacy;
 
 use Throwable;
 
-require_once __DIR__ . '/lib.php';
-require_once __DIR__ . '/actions.php';
+require_once __DIR__.'/lib.php';
+require_once __DIR__.'/actions.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -20,7 +22,9 @@ function reply(array $data, int $code = 200): never
 
 try {
     // The custom header cannot be sent by another website's form, which blocks cross-site requests.
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_PLH'] ?? '') !== '1') reply(['error' => 'Bad request.'], 400);
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_PLH'] ?? '') !== '1') {
+        reply(['error' => 'Bad request.'], 400);
+    }
 
     start_session();
 
@@ -43,23 +47,27 @@ try {
 
     $out = ['result' => $result];
     if ($action !== 'login' && $action !== 'logout') {
-        $rev = (int)one("SELECT v FROM meta WHERE k = 'rev'")['v'];
+        $rev = (int) one("SELECT v FROM meta WHERE k = 'rev'")['v'];
         // Polling: nothing to send when the data has not changed since the browser's copy.
-        if ($action === 'state' && (int)($in['rev'] ?? 0) === $rev && ($in['who'] ?? '') === ($staff['id'] ?? 'guest')) {
+        if ($action === 'state' && (int) ($in['rev'] ?? 0) === $rev && ($in['who'] ?? '') === ($staff['id'] ?? 'guest')) {
             reply(['unchanged' => true]);
         }
         $out['rev'] = $rev;
         $out['who'] = $staff['id'] ?? 'guest';
         $out['state'] = snapshot($staff, $page);
-        $menuRev = (int)(one("SELECT v FROM meta WHERE k = 'menu'")['v'] ?? 0) + 1;
+        $menuRev = (int) (one("SELECT v FROM meta WHERE k = 'menu'")['v'] ?? 0) + 1;
         $out['menuRev'] = $menuRev;
-        if ((int)($in['menuRev'] ?? 0) !== $menuRev) $out['menu'] = menu();
+        if ((int) ($in['menuRev'] ?? 0) !== $menuRev) {
+            $out['menu'] = menu($staff !== null);
+        }
     }
     reply($out);
 } catch (Rule $e) {
-    if (db()->inTransaction()) db()->rollBack();
+    if (db()->inTransaction()) {
+        db()->rollBack();
+    }
     reply(['error' => $e->getMessage()], $e->getCode() ?: 422);
 } catch (Throwable $e) {
-    error_log('pratapf api: ' . $e);
+    error_log('pratapf api: '.$e);
     reply(['error' => 'Server error. Please tell your waiter or manager.'], 500);
 }
