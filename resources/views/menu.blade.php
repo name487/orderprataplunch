@@ -35,11 +35,10 @@
                 id="vegOnly"><label class="form-check-label" for="vegOnly">Veg only</label></div>
         <div class="cats" id="cats"></div>
         <div id="barNote"></div>
+        <div id="featured"></div>
         <div id="list">
             <p class="text-center py-5">Loading the menu…</p>
         </div>
-        {{-- Popular Dishes and Chef's Special sliders, after all the categories --}}
-        <div id="featured" class="mt-4"></div>
         <noscript>
             <p class="alert alert-warning">Please turn on JavaScript to see the menu and order.</p>
         </noscript>
