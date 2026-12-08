@@ -78,7 +78,7 @@ Store.start(async () => {
         ${input('custom', 'Customisation options (comma separated)', i.custom.join(', '), 12)}
         <div class="col-12">${check('veg', 'Vegetarian', i.veg)}${check('best', 'Bestseller', i.best)}${check('chef', "Chef's Special", i.chef)}${check('available', 'Available', i.available)}${check('alcohol', 'Contains alcohol', i.alcohol)}</div>
         ${input('minAge', 'Minimum age (alcohol)', i.minAge || '')}
-        <div class="col-12"><label class="form-label small mb-0">Photos</label><input type="file" class="form-control" id="upload" accept="image/*" multiple><div id="photoList" class="d-flex flex-wrap gap-2 mt-2"></div></div>
+        <div class="col-12"><label class="form-label small mb-0">Photos (Width: 404px, Height: 246px)</label><input type="file" class="form-control" id="upload" accept="image/*" multiple><div id="photoList" class="d-flex flex-wrap gap-2 mt-2"></div></div>
       </form>`, `<button class="btn btn-red" data-act="save" data-id="${id || ''}">Save</button>`, 'modal-lg');
     drawPhotos();
     $('#upload').onchange = async e => {
