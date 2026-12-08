@@ -1,0 +1,16 @@
+[
+    {
+        "id": "Oae9fdc5fb3274dc8",
+        "seq": 1001,
+        "submit_id": "SUBmx8so33th9hi9w",
+        "session_id": "Sc3c7c304a2d8e7b4",
+        "table_id": "t1",
+        "table_no": "01",
+        "created_at": 1796377317480,
+        "state": "accepted",
+        "reason": "",
+        "waiter_note": "",
+        "age_declared": 0,
+        "age_verified": 0
+    }
+]

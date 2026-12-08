@@ -1,0 +1,72 @@
+[
+    {
+        "id": "t1",
+        "number": "01",
+        "seats": 4,
+        "active": 1,
+        "token": "bb81934e7f4500304d696b78"
+    },
+    {
+        "id": "t10",
+        "number": "10",
+        "seats": 4,
+        "active": 1,
+        "token": "a5a0b64d8c0bae7633b6e933"
+    },
+    {
+        "id": "t2",
+        "number": "02",
+        "seats": 4,
+        "active": 1,
+        "token": "f3bcf931c74845a853d88901"
+    },
+    {
+        "id": "t3",
+        "number": "03",
+        "seats": 4,
+        "active": 1,
+        "token": "836aaccdb4f45451bcc0728c"
+    },
+    {
+        "id": "t4",
+        "number": "04",
+        "seats": 4,
+        "active": 1,
+        "token": "6fbd1b6e9b3f44790a6609d4"
+    },
+    {
+        "id": "t5",
+        "number": "05",
+        "seats": 4,
+        "active": 1,
+        "token": "b75b315215199f98b323b256"
+    },
+    {
+        "id": "t6",
+        "number": "06",
+        "seats": 4,
+        "active": 1,
+        "token": "9c1d0cbd9f455b36639fc8aa"
+    },
+    {
+        "id": "t7",
+        "number": "07",
+        "seats": 4,
+        "active": 1,
+        "token": "19ccbeebf842e26948ef6c6c"
+    },
+    {
+        "id": "t8",
+        "number": "08",
+        "seats": 4,
+        "active": 1,
+        "token": "0895078d510902ee5952ffc7"
+    },
+    {
+        "id": "t9",
+        "number": "09",
+        "seats": 4,
+        "active": 1,
+        "token": "af4c94c3821add8d42b884e1"
+    }
+]

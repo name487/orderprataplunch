@@ -1,0 +1,158 @@
+[
+    {
+        "id": "seafood-specialities",
+        "name": "Seafood Specialities",
+        "section": "food",
+        "sort_order": 0
+    },
+    {
+        "id": "bar-wine",
+        "name": "Wine",
+        "section": "bar",
+        "sort_order": 0
+    },
+    {
+        "id": "fish",
+        "name": "Fish",
+        "section": "food",
+        "sort_order": 1
+    },
+    {
+        "id": "bar-whisky",
+        "name": "Whisky",
+        "section": "bar",
+        "sort_order": 1
+    },
+    {
+        "id": "prawns",
+        "name": "Prawns",
+        "section": "food",
+        "sort_order": 2
+    },
+    {
+        "id": "bar-vodka",
+        "name": "Vodka",
+        "section": "bar",
+        "sort_order": 2
+    },
+    {
+        "id": "bar-beer",
+        "name": "Beer",
+        "section": "bar",
+        "sort_order": 3
+    },
+    {
+        "id": "crab",
+        "name": "Crab",
+        "section": "food",
+        "sort_order": 3
+    },
+    {
+        "id": "lobster",
+        "name": "Lobster",
+        "section": "food",
+        "sort_order": 4
+    },
+    {
+        "id": "bar-cocktails",
+        "name": "Cocktails",
+        "section": "bar",
+        "sort_order": 4
+    },
+    {
+        "id": "chicken",
+        "name": "Chicken",
+        "section": "food",
+        "sort_order": 5
+    },
+    {
+        "id": "bar-mocktails",
+        "name": "Mocktails",
+        "section": "bar",
+        "sort_order": 5
+    },
+    {
+        "id": "bar-fresh-juices",
+        "name": "Fresh Juices",
+        "section": "bar",
+        "sort_order": 6
+    },
+    {
+        "id": "mutton",
+        "name": "Mutton",
+        "section": "food",
+        "sort_order": 6
+    },
+    {
+        "id": "bar-soft-drinks",
+        "name": "Soft Drinks",
+        "section": "bar",
+        "sort_order": 7
+    },
+    {
+        "id": "vegetarian",
+        "name": "Vegetarian",
+        "section": "food",
+        "sort_order": 7
+    },
+    {
+        "id": "bar-other-beverages",
+        "name": "Other Beverages",
+        "section": "bar",
+        "sort_order": 8
+    },
+    {
+        "id": "starters",
+        "name": "Starters",
+        "section": "food",
+        "sort_order": 8
+    },
+    {
+        "id": "soups",
+        "name": "Soups",
+        "section": "food",
+        "sort_order": 9
+    },
+    {
+        "id": "tandoori",
+        "name": "Tandoori",
+        "section": "food",
+        "sort_order": 10
+    },
+    {
+        "id": "kebabs",
+        "name": "Kebabs",
+        "section": "food",
+        "sort_order": 11
+    },
+    {
+        "id": "chinese",
+        "name": "Chinese",
+        "section": "food",
+        "sort_order": 12
+    },
+    {
+        "id": "biryani-rice",
+        "name": "Biryani & Rice",
+        "section": "food",
+        "sort_order": 13
+    },
+    {
+        "id": "main-course",
+        "name": "Main Course",
+        "section": "food",
+        "sort_order": 14
+    },
+    {
+        "id": "breads",
+        "name": "Breads",
+        "section": "food",
+        "sort_order": 15
+    },
+    {
+        "id": "desserts",
+        "name": "Desserts",
+        "section": "food",
+        "sort_order": 16
+    }
+]

@@ -1,0 +1,6 @@
+[
+    {
+        "id": 1,
+        "data": "{\"foodTax\":5,\"liquorTax\":10,\"serviceCharge\":0,\"payments\":{\"Cash\":true,\"UPI\":true,\"Online Gateway\":false,\"Pay at Counter\":true},\"upiId\":\"\",\"chooseTable\":true,\"showAlcohol\":true,\"alcoholOrdering\":false,\"managerPin\":\"1961\"}"
+    }
+]

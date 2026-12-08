@@ -1,0 +1,40 @@
+[
+    {
+        "lid": "L3a8b24b67f4e9815",
+        "order_id": "Oae9fdc5fb3274dc8",
+        "item_id": "f75",
+        "name": "Paneer Chop Masala",
+        "brand": "",
+        "section": "food",
+        "cat": "vegetarian",
+        "alcohol": 0,
+        "size": "Regular",
+        "price": "460.00",
+        "qty": 1,
+        "spice": "Medium Spicy",
+        "custom": "[]",
+        "note": "",
+        "kot": "served",
+        "removed": 0,
+        "pos": 7
+    },
+    {
+        "lid": "L7cd10a5bf7558438",
+        "order_id": "Oae9fdc5fb3274dc8",
+        "item_id": "f76",
+        "name": "Veg. Pratap Special",
+        "brand": "",
+        "section": "food",
+        "cat": "vegetarian",
+        "alcohol": 0,
+        "size": "Regular",
+        "price": "460.00",
+        "qty": 1,
+        "spice": "Medium Spicy",
+        "custom": "[]",
+        "note": "",
+        "kot": "served",
+        "removed": 0,
+        "pos": 8
+    }
+]

@@ -1,0 +1,42 @@
+[
+    {
+        "id": "s1",
+        "name": "Admin",
+        "username": "admin",
+        "password_hash": "$2y$10$BkRBN4rHxv3LbVohil288u9YucL96wzz/ML8ZpA68ydEoM1SQCbdy",
+        "role": "admin",
+        "active": 1
+    },
+    {
+        "id": "s2",
+        "name": "Manager",
+        "username": "manager",
+        "password_hash": "$2y$10$6aUGO21UNcbqzZ/YyGE6VuaF6v.9VfyfKE7lxga2Gvjw8V6r5AXWO",
+        "role": "manager",
+        "active": 1
+    },
+    {
+        "id": "s3",
+        "name": "Waiter",
+        "username": "waiter",
+        "password_hash": "$2y$10$7oDuluMiCToOWaNn06QV7.vxNLuXmseWB98qAuOWiMwxD02lH0CQC",
+        "role": "waiter",
+        "active": 1
+    },
+    {
+        "id": "s4",
+        "name": "Kitchen",
+        "username": "kitchen",
+        "password_hash": "$2y$10$aQm5vS2AqTgKi8UdkeUYmO0cy8foriYqRi7cK1ZA901Hm80O/i9hm",
+        "role": "kitchen",
+        "active": 1
+    },
+    {
+        "id": "s5",
+        "name": "Bar",
+        "username": "bar",
+        "password_hash": "$2y$10$nlzUZLvvKqqj3Y6CJiUsHetGfEKJMxrdN3kC/LJAZVkDXE3znZmHO",
+        "role": "bar",
+        "active": 1
+    }
+]
