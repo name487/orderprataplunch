@@ -31,8 +31,9 @@
             <tbody id="rows"></tbody>
         </table>
     </div>
+    <nav class="mt-3" id="pager" aria-label="Menu item pages"></nav>
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/js/admin-menu.js') }}?v=8"></script>
+    <script src="{{ asset('assets/js/admin-menu.js') }}?v=9"></script>
 @endpush

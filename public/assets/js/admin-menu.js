@@ -2,6 +2,8 @@
 Store.start(async () => {
   staffPage('admin-menu', 'Menu Management');
   let photos = [];
+  const PAGE_SIZE = 75;
+  let page = 1;
 
   const catName = (d, id) => d.categories.find(c => c.id === id)?.name || '—';
   const list = v => v.split(',').map(s => s.trim()).filter(Boolean);
@@ -10,8 +12,13 @@ Store.start(async () => {
     const d = Store.db();
     const q = $('#q').value.toLowerCase(), sec = $('#fSection').value;
     const items = d.items.filter(i => (!sec || i.section === sec) && (i.name + ' ' + catName(d, i.cat)).toLowerCase().includes(q));
-    $('#count').textContent = `${items.length} item(s)${items.length > 100 ? ', showing first 100 — search to narrow' : ''}`;
-    $('#rows').innerHTML = items.slice(0, 100).map(i => `<tr>
+    const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    page = Math.min(page, pages);                       // e.g. after a search or a delete shortens the list
+    const from = (page - 1) * PAGE_SIZE;
+    const shown = items.slice(from, from + PAGE_SIZE);
+    $('#count').textContent = items.length ? `Showing ${from + 1}–${from + shown.length} of ${items.length} item(s)` : 'No items found.';
+    drawPager(pages);
+    $('#rows').innerHTML = shown.map(i => `<tr>
       <td>${i.photos[0] ? `<img src="${esc(i.photos[0])}" width="56" height="42" class="rounded object-fit-cover" alt="">` : '<i class="bi bi-image text-muted"></i>'}</td>
       <td><span class="${i.veg ? 'veg' : 'nonveg'} me-1"></span>${esc(i.name)}${i.best ? ' <span class="tag tag-best">Best</span>' : ''}${i.chef ? ' <span class="tag tag-chef">Chef</span>' : ''}</td>
       <td>${esc(catName(d, i.cat))}</td>
@@ -19,6 +26,16 @@ Store.start(async () => {
       <td><div class="form-check form-switch"><input class="form-check-input avail" type="checkbox" data-item="${i.id}" ${i.available ? 'checked' : ''} aria-label="Available"></div></td>
       <td class="text-nowrap"><button class="btn btn-sm btn-outline-teal" data-act="edit" data-id="${i.id}"><i class="bi bi-pencil"></i></button>
         <button class="btn btn-sm btn-outline-danger" data-act="del" data-id="${i.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+  }
+
+  /* Page buttons under the table: « Previous 1 2 3 … Next » */
+  function drawPager(pages) {
+    const button = (n, label, current = false, disabled = false) => `<button type="button" class="btn btn-sm ${current ? 'btn-teal' : 'btn-outline-teal'}"
+      data-act="page" data-id="${n}" ${disabled ? 'disabled' : ''} ${current ? 'aria-current="page"' : ''}>${label}</button>`;
+    $('#pager').innerHTML = pages < 2 ? '' : `<div class="d-flex flex-wrap gap-1 justify-content-center">
+      ${button(page - 1, '« Previous', false, page === 1)}
+      ${Array.from({ length: pages }, (_, n) => button(n + 1, n + 1, n + 1 === page)).join('')}
+      ${button(page + 1, 'Next »', false, page === pages)}</div>`;
   }
 
   const drawPhotos = () => {
@@ -73,6 +90,7 @@ Store.start(async () => {
   }
 
   actions({
+    page: n => { page = Number(n); draw(); $('#count').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     add: () => form(),
     edit: form,
     delPhoto: n => { photos.splice(n, 1); drawPhotos(); },
@@ -94,8 +112,8 @@ Store.start(async () => {
   document.addEventListener('change', e => {
     if (e.target.classList.contains('avail')) attempt(() => Store.call('itemAvailable', { id: e.target.dataset.item, available: e.target.checked }));
   });
-  $('#q').oninput = draw;
-  $('#fSection').onchange = draw;
+  $('#q').oninput = () => { page = 1; draw(); };
+  $('#fSection').onchange = () => { page = 1; draw(); };
   Store.onChange(draw);
   draw();
 });
