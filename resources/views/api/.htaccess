@@ -1,5 +1,0 @@
-# Only index.php may be requested from the browser.
-Require all denied
-<Files "index.php">
-  Require all granted
-</Files>

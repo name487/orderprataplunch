@@ -1,7 +1,7 @@
 /* Sign-in for one role: <body data-role="waiter"> etc. The server checks the password. */
 (() => {
   const role = document.body.dataset.role;
-  const HOME = { admin: 'admin.php', manager: 'admin.php', waiter: 'waiter.php', kitchen: 'kitchen.php', bar: 'bar.php' };
+  const HOME = { admin: '/admin', manager: '/admin', waiter: '/waiter', kitchen: '/kitchen', bar: '/bar' };
   $('#login').addEventListener('submit', async e => {
     e.preventDefault();
     const button = $('#login button');

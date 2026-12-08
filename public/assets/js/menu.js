@@ -14,9 +14,9 @@ Store.start(async () => {
       localStorage.setItem('plh_ref', JSON.stringify(ref));
       await Store.refresh(true);
       welcome = ['Welcome! You are at Table ' + ref.number, 'success'];
-      history.replaceState(null, '', 'menu.php');
+      history.replaceState(null, '', '/menu');
     } catch (e) {
-      if (e.status === 422) { localStorage.removeItem('plh_ref'); history.replaceState(null, '', 'menu.php'); }
+      if (e.status === 422) { localStorage.removeItem('plh_ref'); history.replaceState(null, '', '/menu'); }
       welcome = [e.message, 'danger'];
     }
   }

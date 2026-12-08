@@ -48,7 +48,7 @@ Store.start(async () => {
 
   /* ---------- Tables & QR ---------- */
   if (page === 'admin-tables') {
-    const stored = () => localStorage.getItem('plh_base')?.replace(/\.html$/, '.php') || location.href.replace(/[^/]*([?#].*)?$/, 'menu.php');
+    const stored = () => localStorage.getItem('plh_base')?.replace(/\.(html|php)$/, '') || location.href.replace(/[^/]*([?#].*)?$/, 'menu');
     const url = t => `${stored()}?table=${encodeURIComponent(t.number)}&t=${t.token}`;
     const svg = t => { const q = qrcode(0, 'M'); q.addData(url(t)); q.make(); return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); };
     draw = () => {
@@ -65,7 +65,7 @@ Store.start(async () => {
             <div class="no-print mt-2">
               <div class="small mb-2">${t.active ? (s ? `<span class="badge s-sent">Occupied since ${time(s.openedAt)}</span> ${money(Store.bill(s.id, d).total)}` : '<span class="badge s-ready">Free</span>') : '<span class="badge s-served">Inactive</span>'}</div>
               <div class="d-flex flex-wrap gap-1 justify-content-center">
-                <a class="btn btn-sm btn-teal" href="menu.php?t=${t.token}" target="_blank">Open</a>
+                <a class="btn btn-sm btn-teal" href="/menu?t=${t.token}" target="_blank">Open</a>
                 <button class="btn btn-sm btn-outline-teal" data-act="download" data-id="${t.id}">Download</button>
                 <button class="btn btn-sm btn-outline-teal" data-act="print" data-id="${t.id}">Print</button>
                 <button class="btn btn-sm btn-light" data-act="rename" data-id="${t.id}">Edit</button>

@@ -1,4 +1,4 @@
-/* Data layer. The server (api/index.php) owns the data and enforces every rule;
+/* Data layer. The server (POST /api) owns the data and enforces every rule;
    this keeps a copy for drawing the screens and refreshes it every few seconds. */
 const Store = (() => {
   const POLL_MS = 3000;
@@ -13,7 +13,7 @@ const Store = (() => {
     const ref = JSON.parse(localStorage.getItem('plh_ref') || 'null');
     let res, json;
     try {
-      res = await fetch('api/index.php?a=' + action, {
+      res = await fetch('/api?a=' + encodeURIComponent(action), {
         method: 'POST', credentials: 'same-origin', cache: 'no-store',
         headers: {
           'Content-Type': 'application/json', 'X-PLH': '1', 'X-Page': PAGE,

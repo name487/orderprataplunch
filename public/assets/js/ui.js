@@ -76,14 +76,14 @@ function beep(kind) {
   } catch (e) { /* sound not allowed until the page is clicked */ }
 }
 
-/* ---------- Staff pages. PHP draws the header and sidebar and checks the sign-in. ---------- */
+/* ---------- Staff pages. Laravel (Blade) draws the header and sidebar and checks the sign-in. ---------- */
 function staffPage(page) {
   const user = Store.db().user;
-  if (!user) { location.reload(); throw new Error('Not signed in'); }   // PHP then shows the login page
+  if (!user) { location.reload(); throw new Error('Not signed in'); }   // Laravel then redirects to the login page
   actions({ logout: async () => {
     await attempt(() => Store.call('logout'));
     sessionStorage.removeItem('plh_role');
-    location.href = `login-${user.role}.php`;
+    location.href = `/login-${user.role}`;
   } });
   return user;
 }
